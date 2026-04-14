@@ -73,8 +73,11 @@ class _CollectionScreenState extends State<CollectionScreen> {
         appBar: AppBar(
           title: const Text('Colección Animalpedia'),
           bottom: const TabBar(
+<<<<<<< HEAD
             isScrollable: true,
             tabAlignment: TabAlignment.start,
+=======
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
             tabs: [
               Tab(text: 'Descubiertos'),
               Tab(text: 'Por descubrir'),

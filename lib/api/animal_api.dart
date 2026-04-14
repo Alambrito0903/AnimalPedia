@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -92,3 +93,16 @@ class AnimalApiException implements Exception {
   @override
   String toString() => 'AnimalApiException: $message';
 }
+=======
+import '../data/mock_animals.dart';
+import '../models/animal.dart';
+
+class AnimalApi {
+  const AnimalApi();
+
+  // Simula una petición remota para mantener la estructura académica.
+  Future<List<Animal>> fetchAnimals() async {
+    return Future.value(mockAnimals);
+  }
+}
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b

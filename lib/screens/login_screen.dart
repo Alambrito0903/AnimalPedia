@@ -56,7 +56,10 @@ class _LoginScreenState extends State<LoginScreen> {
         return;
       }
 
+<<<<<<< HEAD
       await SessionStorage.setCurrentAuthenticatedUser(_usernameController.text.trim());
+=======
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
       await SessionStorage.saveSessionStatus(true);
 
       if (!mounted) {
@@ -88,6 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Iniciar sesión')),
       body: SafeArea(
+<<<<<<< HEAD
         child: LayoutBuilder(
           builder: (context, constraints) {
             final horizontalPadding = constraints.maxWidth < 360 ? 16.0 : 24.0;
@@ -170,6 +174,84 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             );
           },
+=======
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('Bienvenido a Animalpedia', style: AppTextStyles.headlineMedium),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Inicia sesión para continuar.',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 24),
+                    AuthTextField(
+                      controller: _usernameController,
+                      label: 'Username',
+                      hintText: 'Ej: raccoonlover',
+                      textInputAction: TextInputAction.next,
+                      validator: (value) {
+                        final username = value?.trim() ?? '';
+                        if (username.isEmpty) {
+                          return 'Ingresa tu username.';
+                        }
+                        if (username.length < 4) {
+                          return 'El username debe tener mínimo 4 caracteres.';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    AuthTextField(
+                      controller: _passwordController,
+                      label: 'Contraseña',
+                      obscureText: _obscurePassword,
+                      textInputAction: TextInputAction.done,
+                      validator: (value) {
+                        final password = value ?? '';
+                        if (password.isEmpty) {
+                          return 'Ingresa tu contraseña.';
+                        }
+                        if (password.length < 6) {
+                          return 'La contraseña debe tener mínimo 6 caracteres.';
+                        }
+                        return null;
+                      },
+                      suffixIcon: IconButton(
+                        onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                        icon: Icon(
+                          _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    AuthPrimaryButton(
+                      text: 'Entrar',
+                      isLoading: _isSubmitting,
+                      onPressed: _login,
+                    ),
+                    const SizedBox(height: 16),
+                    TextButton(
+                      onPressed: _isSubmitting
+                          ? null
+                          : () {
+                              Navigator.of(context).pushNamed(RegisterScreen.routeName);
+                            },
+                      child: const Text('¿No tienes cuenta? Regístrate'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
         ),
       ),
     );

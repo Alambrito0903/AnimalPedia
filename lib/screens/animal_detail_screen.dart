@@ -62,7 +62,11 @@ class AnimalDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+<<<<<<< HEAD
                   _AnimalHeroImage(imageUrl: animal.imagenUrl),
+=======
+                  _AnimalHeroImage(imagePath: animal.imagenUrl),
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
                   const SizedBox(height: 18),
                   Text(
                     displayName,
@@ -129,6 +133,7 @@ class AnimalDetailScreen extends StatelessWidget {
 }
 
 class _AnimalHeroImage extends StatelessWidget {
+<<<<<<< HEAD
   const _AnimalHeroImage({required this.imageUrl});
 
   final String imageUrl;
@@ -184,6 +189,45 @@ class _AnimalHeroImage extends StatelessWidget {
     final trimmed = value.trim();
     return trimmed.startsWith('http://') || trimmed.startsWith('https://');
   }
+=======
+  const _AnimalHeroImage({required this.imagePath});
+
+  final String imagePath;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasImage = imagePath.trim().isNotEmpty;
+
+    return Container(
+      height: 250,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF1A1A1A), Color(0xFF111111)],
+        ),
+        border: Border.all(color: Colors.white.withOpacity(0.10)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.45),
+            blurRadius: 22,
+            offset: const Offset(0, 14),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: hasImage
+          ? Image.asset(
+              imagePath,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const _ImageFallback(),
+            )
+          : const _ImageFallback(),
+    );
+  }
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
 }
 
 class _ImageFallback extends StatelessWidget {
@@ -210,6 +254,7 @@ class _ImageFallback extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
 class _ImageLoadingPlaceholder extends StatelessWidget {
   const _ImageLoadingPlaceholder();
 
@@ -237,6 +282,8 @@ class _ImageLoadingPlaceholder extends StatelessWidget {
   }
 }
 
+=======
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
 class _InfoCard extends StatelessWidget {
   const _InfoCard({
     required this.icon,

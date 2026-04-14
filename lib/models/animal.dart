@@ -8,8 +8,13 @@ class AnimalModel {
     required this.dieta,
     required this.latitud,
     required this.longitud,
+<<<<<<< HEAD
     this.imagenUrl = '',
     this.descubierto = false,
+=======
+    required this.imagenUrl,
+    required this.descubierto,
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
     required this.bioma,
     required this.pais,
   });
@@ -82,6 +87,7 @@ class AnimalModel {
 
   factory AnimalModel.fromJson(Map<String, dynamic> json) {
     return AnimalModel(
+<<<<<<< HEAD
       id: json['id']?.toString() ?? '',
       nombre: json['nombre']?.toString() ?? '',
       nombreCientifico: json['nombreCientifico']?.toString() ?? '',
@@ -97,6 +103,22 @@ class AnimalModel {
     );
   }
 
+=======
+      id: json['id'] as String,
+      nombre: json['nombre'] as String,
+      nombreCientifico: json['nombreCientifico'] as String,
+      descripcion: json['descripcion'] as String,
+      habitat: json['habitat'] as String,
+      dieta: json['dieta'] as String,
+      latitud: (json['latitud'] as num).toDouble(),
+      longitud: (json['longitud'] as num).toDouble(),
+      imagenUrl: json['imagenUrl'] as String,
+      descubierto: json['descubierto'] as bool,
+      bioma: json['bioma'] as String,
+      pais: json['pais'] as String,
+    );
+  }
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
 }
 
 typedef Animal = AnimalModel;

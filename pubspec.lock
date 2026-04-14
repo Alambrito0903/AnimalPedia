@@ -161,7 +161,11 @@ packages:
     source: hosted
     version: "1.0.2"
   http:
+<<<<<<< HEAD
     dependency: "direct main"
+=======
+    dependency: transitive
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
     description:
       name: http
       sha256: "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
@@ -393,7 +397,11 @@ packages:
     source: hosted
     version: "2.5.4"
   shared_preferences_android:
+<<<<<<< HEAD
     dependency: transitive
+=======
+    dependency: "direct main"
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
     description:
       name: shared_preferences_android
       sha256: "8374d6200ab33ac99031a852eba4c8eb2170c4bf20778b3e2c9eccb45384fb41"

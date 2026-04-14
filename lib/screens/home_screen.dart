@@ -62,8 +62,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 builder: (context, constraints) {
                   final contentMaxWidth = constraints.maxWidth > 1000 ? 980.0 : 760.0;
                   final crossAxisCount = constraints.maxWidth >= 780 ? 2 : 1;
+<<<<<<< HEAD
                   final horizontalPadding = constraints.maxWidth < 360 ? 12.0 : 20.0;
                   final cardExtent = constraints.maxWidth < 420 ? 196.0 : 180.0;
+=======
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
 
                   return Center(
                     child: ConstrainedBox(
@@ -73,12 +76,20 @@ class _HomeScreenState extends State<HomeScreen> {
                         slivers: [
                           SliverToBoxAdapter(
                             child: Padding(
+<<<<<<< HEAD
                               padding: EdgeInsets.fromLTRB(horizontalPadding, 16, horizontalPadding, 8),
+=======
+                              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
                               child: _HeroHeader(username: username),
                             ),
                           ),
                           SliverPadding(
+<<<<<<< HEAD
                             padding: EdgeInsets.fromLTRB(horizontalPadding, 12, horizontalPadding, 32),
+=======
+                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
                             sliver: SliverGrid(
                               delegate: SliverChildListDelegate.fixed([
                                 _FeatureCard(
@@ -120,7 +131,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 crossAxisCount: crossAxisCount,
                                 mainAxisSpacing: 16,
                                 crossAxisSpacing: 16,
+<<<<<<< HEAD
                                 mainAxisExtent: cardExtent,
+=======
+                                mainAxisExtent: 180,
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
                               ),
                             ),
                           ),
@@ -190,7 +205,11 @@ class _HeroHeader extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
+<<<<<<< HEAD
               'Hola, $username',
+=======
+              'Hola, $username 👋',
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
               style: theme.textTheme.titleLarge?.copyWith(fontSize: 24),
             ),
             const SizedBox(height: 6),

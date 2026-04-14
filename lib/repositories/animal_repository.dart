@@ -1,10 +1,14 @@
 import '../api/animal_api.dart';
+<<<<<<< HEAD
 import '../api/animal_image_api.dart';
 import '../core/constants/app_constants.dart';
+=======
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
 import '../core/utils/animal_discovery_storage.dart';
 import '../models/animal.dart';
 
 class AnimalRepository {
+<<<<<<< HEAD
   AnimalRepository({AnimalApi? animalApi, AnimalImageApi? imageApi})
       : _animalApi = animalApi ?? AnimalApi(baseUrl: AppConstants.desApiBaseUrl),
         _imageApi = imageApi ?? AnimalImageApi(baseUrl: AppConstants.imgApiBaseUrl);
@@ -55,6 +59,21 @@ class AnimalRepository {
           ),
         )
         .toList(growable: false);
+=======
+  AnimalRepository({AnimalApi? api}) : _api = api ?? const AnimalApi();
+
+  final AnimalApi _api;
+
+  Future<List<Animal>> getAnimals() async {
+    final animals = await _api.fetchAnimals();
+    final discoveredIds = await AnimalDiscoveryStorage.loadDiscoveredIds();
+
+    return animals
+        .map(
+          (animal) => animal.copyWith(descubierto: discoveredIds.contains(animal.id)),
+        )
+        .toList();
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
   }
 
   Future<void> markAsDiscovered(String animalId) {

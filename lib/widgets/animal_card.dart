@@ -71,10 +71,18 @@ class _DiscoveredContent extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(12),
+<<<<<<< HEAD
           child: _AnimalNetworkImage(
             imageUrl: animal.imagenUrl,
             height: 120,
             width: double.infinity,
+=======
+          child: Image.asset(
+            animal.imagePath,
+            height: 120,
+            width: double.infinity,
+            fit: BoxFit.cover,
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
           ),
         ),
         const SizedBox(height: 10),
@@ -96,6 +104,7 @@ class _DiscoveredContent extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
 class _AnimalNetworkImage extends StatelessWidget {
   const _AnimalNetworkImage({
     required this.imageUrl,
@@ -196,6 +205,8 @@ class _ImageFallback extends StatelessWidget {
   }
 }
 
+=======
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
 class _LockedContent extends StatelessWidget {
   const _LockedContent({required this.theme});
 

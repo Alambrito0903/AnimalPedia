@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 import 'dart:convert';
 
+=======
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Servicio local de autenticación para propósitos educativos.
@@ -10,6 +13,7 @@ class SessionStorage {
   SessionStorage._();
 
   static const String _isLoggedInKey = 'is_logged_in';
+<<<<<<< HEAD
   static const String _registeredUsersKey = 'registered_users';
   static const String _currentUserKey = 'current_user';
 
@@ -22,21 +26,33 @@ class SessionStorage {
     final currentUser = prefs.getString(_currentUserKey);
 
     return isLoggedIn && currentUser != null && currentUser.trim().isNotEmpty;
+=======
+  static const String _usernameKey = 'local_username';
+  static const String _passwordKey = 'local_password';
+
+  static Future<bool> hasActiveSession() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_isLoggedInKey) ?? false;
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
   }
 
   static Future<void> saveSessionStatus(bool isLoggedIn) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_isLoggedInKey, isLoggedIn);
+<<<<<<< HEAD
 
     if (!isLoggedIn) {
       await prefs.remove(_currentUserKey);
     }
+=======
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
   }
 
   static Future<void> registerUser({
     required String username,
     required String password,
   }) async {
+<<<<<<< HEAD
     final sanitizedUsername = username.trim();
 
     if (sanitizedUsername.length < minUsernameLength) {
@@ -69,12 +85,26 @@ class SessionStorage {
   static Future<bool> hasRegisteredUser() async {
     final users = await _getRegisteredUsers();
     return users.isNotEmpty;
+=======
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_usernameKey, username);
+    await prefs.setString(_passwordKey, password);
+  }
+
+  static Future<bool> hasRegisteredUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    final username = prefs.getString(_usernameKey);
+    final password = prefs.getString(_passwordKey);
+
+    return username != null && username.isNotEmpty && password != null;
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
   }
 
   static Future<bool> validateCredentials({
     required String username,
     required String password,
   }) async {
+<<<<<<< HEAD
     final sanitizedUsername = username.trim();
     final users = await _getRegisteredUsers();
 
@@ -105,10 +135,23 @@ class SessionStorage {
 
     final users = await _getRegisteredUsers();
     return users.isEmpty ? null : users.first.username;
+=======
+    final prefs = await SharedPreferences.getInstance();
+    final savedUsername = prefs.getString(_usernameKey);
+    final savedPassword = prefs.getString(_passwordKey);
+
+    return username == savedUsername && password == savedPassword;
+  }
+
+  static Future<String?> getRegisteredUsername() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_usernameKey);
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
   }
 
   static Future<void> clearSession() async {
     final prefs = await SharedPreferences.getInstance();
+<<<<<<< HEAD
     await prefs.setBool(_isLoggedInKey, false);
     await prefs.remove(_currentUserKey);
   }
@@ -153,5 +196,8 @@ class _LocalUser {
       username: decoded['username'] as String? ?? '',
       password: decoded['password'] as String? ?? '',
     );
+=======
+    await prefs.remove(_isLoggedInKey);
+>>>>>>> 43507b42004ebc6e285f5bf422767dd4cf22ce5b
   }
 }
